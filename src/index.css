@@ -1,0 +1,311 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   Design tokens
+   Light palette on :root, dark on .dark (shadcn convention).
+   The site boots in dark — <html class="dark"> in index.html.
+   ============================================================ */
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --foreground: #0a0a12;
+
+  --card: #ffffff;
+  --card-foreground: #0a0a12;
+
+  --popover: #ffffff;
+  --popover-foreground: #0a0a12;
+
+  --primary: #6d4dff;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f2f2f7;
+  --secondary-foreground: #0a0a12;
+
+  --muted: #f2f2f7;
+  --muted-foreground: #5c6178;
+
+  --accent: #f2f2f7;
+  --accent-foreground: #0a0a12;
+
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(10, 10, 18, 0.1);
+  --input: rgba(10, 10, 18, 0.12);
+  --ring: #6d4dff;
+
+  /* Brand — stable across themes */
+  --brand: #7c5cff;
+  --brand-2: #00d4ff;
+  --brand-3: #ff5c9d;
+  --brand-foreground: #0a0a12;
+  --gradient-brand: linear-gradient(120deg, #7c5cff 0%, #00d4ff 100%);
+  --gradient-tri: linear-gradient(120deg, #ff5c9d 0%, #7c5cff 45%, #00d4ff 100%);
+
+  --shadow-glow: 0 24px 60px -20px rgba(0, 0, 0, 0.18);
+
+  --chart-1: #7c5cff;
+  --chart-2: #00d4ff;
+  --chart-3: #ff5c9d;
+  --chart-4: #34d399;
+  --chart-5: #fbbf24;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a12;
+  --sidebar-primary: #6d4dff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f2f7;
+  --sidebar-accent-foreground: #0a0a12;
+  --sidebar-border: rgba(10, 10, 18, 0.1);
+  --sidebar-ring: #6d4dff;
+}
+
+.dark {
+  --background: #07070c;
+  --foreground: #f3f4f8;
+
+  --card: #0d0d16;
+  --card-foreground: #f3f4f8;
+
+  --popover: #0d0d16;
+  --popover-foreground: #f3f4f8;
+
+  --primary: #7c5cff;
+  --primary-foreground: #0a0a12;
+
+  --secondary: #16161f;
+  --secondary-foreground: #f3f4f8;
+
+  --muted: #12121b;
+  --muted-foreground: #9aa0b4;
+
+  --accent: #1a1a25;
+  --accent-foreground: #f3f4f8;
+
+  --destructive: #ff6369;
+  --destructive-foreground: #0a0a12;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #7c5cff;
+
+  --brand: #7c5cff;
+  --brand-2: #00d4ff;
+  --brand-3: #ff5c9d;
+  --brand-foreground: #0a0a12;
+
+  --shadow-glow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+
+  --sidebar: #0d0d16;
+  --sidebar-foreground: #f3f4f8;
+  --sidebar-primary: #7c5cff;
+  --sidebar-primary-foreground: #0a0a12;
+  --sidebar-accent: #1a1a25;
+  --sidebar-accent-foreground: #f3f4f8;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: #7c5cff;
+}
+
+/* ============================================================
+   Tailwind theme bridge — exposes tokens as utility classes
+   (bg-background, text-muted-foreground, border-border, …)
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --animate-blink: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* ============================================================
+   Generative backdrop
+   Static fallback shown when WebGL is unavailable or the shader
+   fails to compile. The canvas paints over this when it works.
+   ============================================================ */
+
+.backdrop-fallback {
+  background:
+    radial-gradient(46% 42% at 62% 30%, rgba(124, 92, 255, 0.38), transparent 70%),
+    radial-gradient(38% 34% at 28% 22%, rgba(0, 212, 255, 0.18), transparent 72%),
+    radial-gradient(42% 38% at 45% 8%, rgba(255, 92, 157, 0.12), transparent 74%),
+    linear-gradient(180deg, #0a0718 0%, #07060f 55%, #05050a 100%);
+}
+
+/* ============================================================
+   Cursor spotlight on text
+   Gradient-filled duplicate of the text, masked to a soft circle
+   that tracks the pointer (--sx / --sy set from JS).
+   ============================================================ */
+
+.spotlight-text {
+  background-image: linear-gradient(
+    100deg,
+    #ff5c9d 0%,
+    #7c5cff 30%,
+    #00d4ff 58%,
+    #7cffc4 78%,
+    #ff5c9d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* The base layer already casts a shadow; a second one would double it. */
+  text-shadow: none;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--sr) at var(--sx) var(--sy),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 42%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    circle var(--sr) at var(--sx) var(--sy),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 42%,
+    transparent 72%
+  );
+}
+
+/* Fine grain — kills gradient banding on wide dark surfaces. */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='hg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23hg)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  section {
+    scroll-margin-top: 90px;
+  }
+
+  /* Applied by <Cursor /> only on fine-pointer, motion-enabled devices, and
+     removed on unmount — so the native cursor is never lost if JS fails. */
+  html.custom-cursor,
+  html.custom-cursor *,
+  html.custom-cursor a,
+  html.custom-cursor button {
+    cursor: none;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 35%, transparent);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--brand), var(--brand-2));
+    border-radius: 10px;
+    border: 2px solid var(--background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   Reusable brand utilities
+   ============================================================ */
+
+@utility text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
